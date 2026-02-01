@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Роман & Дарья</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: #000;
+  overflow-x: hidden;
+}
+
+/* ===== INTRO ===== */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: url("background.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  pointer-events: none;
+}
+
+}
+
+.intro-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 2s ease;
+}
+
+.intro h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 80px;
+  margin: 0;
+}
+
+.intro p {
+  font-size: 22px;
+  margin: 20px 0;
+}
+
+.intro button {
+  padding: 14px 40px;
+  font-size: 18px;
+  border: none;
+  background: #e5d3c3;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MAIN ===== */
+.main {
+  display: none;
+  background: url("background.jpg") center/cover fixed;
+}
+
+.overlay {
+  background: rgba(255,255,255,0.88);
+  min-height: 100vh;
+  padding: 70px 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 72px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 60px;
+  font-size: 30px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 280px;
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.2s ease;
+}
+
+.gallery img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== FORM ===== */
+input, select, textarea, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button.submit {
+  background: #d8c1b0;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== PARTICLES ===== */
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: float 15s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <div class="intro-content">
+    <h1>Роман & Дарья</h1>
+    <p>06.06.2026</p>
+    <button onclick="openInvite()">Открыть приглашение</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+<div class="overlay">
+<div class="container">
+
+<h1>Роман & Дарья</h1>
+
+<p>
+Дорогие друзья и родные!  
+Мы будем счастливы разделить с вами самый важный день нашей жизни.
+</p>
+
+<h2>📅 Программа дня</h2>
+<p><strong>11:20</strong> — Торжественная регистрация (ул. Печерская, 8)</p>
+<p><strong>12:40 – 15:00</strong> — Фотосессия</p>
+<p><strong>18:00</strong> — Торжественный банкет</p>
+<p><strong>23:00</strong> — Завершение праздника</p>
+
+<h2>🤍 Немного о нас</h2>
+<div class="gallery">
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+</div>
+
+<h2>📝 Анкета гостя</h2>
+<form>
+<input placeholder="Имя и фамилия">
+<select><option>Смогу присутствовать</option><option>Не смогу</option></select>
+<select><option>Алкоголь не пью</option><option>Вино</option><option>Шампанское</option></select>
+<textarea placeholder="Пожелания"></textarea>
+<button class="submit">Отправить</button>
+</form>
+
+</div>
+</div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+function openInvite() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+  music.play();
+}
+
+// gallery animation
+const imgs = document.querySelectorAll(".gallery img");
+window.addEventListener("scroll", () => {
+  imgs.forEach(img => {
+    if (img.getBoundingClientRect().top < window.innerHeight - 60) {
+      img.classList.add("show");
+    }
+  });
+});
+
+// particles
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDelay = Math.random() * 15 + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
